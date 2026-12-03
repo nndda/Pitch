@@ -79,14 +79,14 @@ export default defineConfig({
 
         categories: [
           "developer tools",
-          "design"
+          "design",
         ],
 
         lang: "en",
 
         start_url: "/",
 
-        prefer_related_applications: false
+        prefer_related_applications: false,
       },
     }),
 
