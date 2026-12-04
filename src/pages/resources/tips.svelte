@@ -30,7 +30,7 @@
     flex-direction: column;
     flex-grow: 1;
     width: 300px;
-    min-height: 200px;
+    min-height: 260px;
 
     border-radius: 6px;
 
@@ -54,6 +54,12 @@
   }
   .control {
     text-align: right;
+
+    & > span {
+      display: inline-block;
+      text-align: center;
+      width: 70px;
+    }
   }
 </style>
 
