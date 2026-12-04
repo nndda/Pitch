@@ -110,6 +110,10 @@
     Dev here. I'm struggling financially right now. If you like this project, please consider <PageRef name="Support Me?" label="donating"/> <i class="fa-solid fa-heart"></i>
   </Bar>
 
+  <Bar name="New to Pitch??" storage="local">
+    See the <PageRef name="Getting Started"/> page.
+  </Bar>
+
 </div>
 
 <header class="intro">
@@ -151,6 +155,9 @@
 
       <p class="desc">
         Welcome to Pitch! a CSS toolkit made specifically for itch.io project pages.
+      </p>
+      <p class="desc">
+        Browse the components below. Click <button aria-hidden="true" class="icon-only"><i class="fa-regular fa-plus-square"></i></button> to add it to your project. Click on their name to see more about them.
       </p>
     </div>
   </div>
