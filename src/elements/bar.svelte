@@ -7,14 +7,17 @@
       type,
       icon,
       children,
+      storage = "session",
     }: {
       name: string,
       type?: "warning",
       icon?: string,
       children: any,
+      storage?: "local" | "session",
     } = $props()
+
 	// svelte-ignore state_referenced_locally
-  , flag = initiateStorageFlag<boolean>("bar-" + name, false, true)
+  , flag = initiateStorageFlag<boolean>("bar-" + name, false, storage === "session")
   ;
 
 </script>
