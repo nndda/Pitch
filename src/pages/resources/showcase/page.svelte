@@ -322,53 +322,80 @@
 
   <p>
     Want to see your page here??
-    <br>
-    Submit one via:
+    Submit one via these channels:
   </p>
 
   <ul class="custom-ul">
     <li>
-      Pitch's <a href="https://github.com/nndda/Pitch/issues" target="_blank" rel="nofollow noopener">GitHub repository issues tab</a>.
+      <p>
+        Pitch's <a href="https://nnda.itch.io/pitch/comments" target="_blank" rel="nofollow noopener">itch.io page comment</a>.
+      </p>
+      <p>
+        Recommended. Fastest response.
+      </p>
     </li>
     <li>
-      Pitch's <a href="https://nnda.itch.io/pitch/comments" target="_blank" rel="nofollow noopener">itch.io page comment</a>.
+      <p>
+        Pitch's <a href="https://github.com/nndda/Pitch/issues" target="_blank" rel="nofollow noopener">GitHub repository issues tab</a>.
+      </p>
     </li>
     <li>
       Message me directly:
       <ul>
         <li>
-          <i class="fa-solid fa-envelope"></i>
-          <a href="mailto:talk@nnda.dev" target="_blank" rel="nofollow noopener">talk@nnda.dev</a>
+          <p>
+            <i class="fa-solid fa-envelope"></i>
+            <a href="mailto:talk@nnda.dev" target="_blank" rel="nofollow noopener">talk@nnda.dev</a>
+          </p>
         </li>
         <li>
-          <i class="fa-brands fa-bluesky"></i>
-          <a href="https://bsky.app/profile/nnda.dev" target="_blank" rel="nofollow noopener">@nnda.dev</a>
+          <p>
+            <i class="fa-brands fa-bluesky"></i>
+            <a href="https://bsky.app/profile/nnda.dev" target="_blank" rel="nofollow noopener">@nnda.dev</a>
+          </p>
         </li>
       </ul>
     </li>
   </ul>
+
+  <br>
 
   <h3>Submission Criteria</h3>
 
   <p>
-    Your page must follows these criteria to be accepted in the showcase page:
+    Your page must follows all of these criteria to be accepted in the showcase page:
   </p>
 
   <ul class="custom-ul">
     <li>
-      The page must use at least <strong>3 Pitch's components, tweaks, or decorations</strong>.
+      <p>
+        Page must use at least <strong>3 Pitch's components, tweaks, or decorations</strong>.
+      </p>
+
       <ul>
         <li>
-          The CSS components may be modified to your taste.
+          <p>
+            The CSS components may be modified to your taste.
+          </p>
         </li>
       </ul>
     </li>
+
     <li>
-      The page must not contain NSFW content.
+      <p>
+        Page must not contain nor utilize AI-generated assets.
+      </p>
     </li>
+
     <li>
-      The page must follow <a href="https://itch.io/docs/creators/quality-guidelines" target="_blank" rel="nofollow noopener">itch.io Creator Guidelines.</a>
+      <p>
+        Page must follow <a href="https://itch.io/docs/creators/quality-guidelines" target="_blank" rel="nofollow noopener">itch.io Creator Guidelines.</a>
+      </p>
     </li>
   </ul>
+
+  <p>
+    As Pitch uses continous deployment, once your submission got accepted, it should be up on Pitch, a few minutes after the changes got pushed.
+  </p>
 
 </article>
