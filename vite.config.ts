@@ -45,6 +45,8 @@ export default defineConfig({
 
     VitePWA({
       registerType: "prompt",
+      selfDestroying: true,
+      // disable: true,
       workbox: {
         // globPatterns: ["**/*.{js,css,html,json,svg,ico,webp,png,woff,woff2}"],
         cleanupOutdatedCaches: true,
