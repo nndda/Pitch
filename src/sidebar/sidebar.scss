@@ -146,15 +146,12 @@
   }
 
   &.cat-comp {
-    margin: 0;
-    margin-top: .2em;
-    margin-bottom: .5em;
+    margin: .75em 0;
 
-    /* padding-inline: 1em; */
-    padding-bottom: .5em;
+    padding: .5em;
 
-    /* background:  lighten($background, 5%); */
-    border-bottom: 1px solid $border-col;
+    background: $background-dark;
+    border-radius: 6px;
 
     &.has-count {
       padding-bottom: 1.5em;
@@ -244,8 +241,11 @@ h2.cat-heading {
   */
 
   &.group {
+    color: $accent-light;
+
     & .icon {
       margin-right: .3em;
+      color: $accent;
     }
   }
 
@@ -318,21 +318,20 @@ h2.cat-heading {
   */
 
   &.wip {
-    & .fa-solid, .comp-name-label, .wip-icon {
-      color: $tertiary-light;
-    }
+    cursor: not-allowed;
+    opacity: .5;
 
-    & label {
-      cursor: not-allowed;
+    & :global .fa-solid {
+      font-size: 1.15em;
+      color: $tertiary-light !important;
     }
   }
 
-  &.page-item.wip {
-    & i[data-page-icon], .comp-name-label {
-      opacity: .5;
-      color: $text-col;
-    }
-  }
+  // &.page-item.wip {
+  //   & i[data-page-icon], .comp-name-label {
+  //     color: $text-col;
+  //   }
+  // }
 }
 
 .page-item {

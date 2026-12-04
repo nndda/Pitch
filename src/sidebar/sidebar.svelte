@@ -450,19 +450,26 @@
               class="comp-item wip"
               class:sub={compData.manifest.sub}
             >
-              <div>
-                <i class="fa-solid fa-square-xmark"></i><span
-                  class="comp-name-label"
-                >
-                  {compData.manifest.name}
-                </span>
+              <i class="fa-solid fa-square-xmark"></i>
+              <span
+                class="comp-name-label"
+              >
+                {compData.manifest.name}
+              </span>
 
-                <span class="tags">
-                  <span class="custom-lb wip-badge">
-                    WIP
-                  </span>
+              <span class="tags">
+
+                <IconTooltip
+                  icon="fa-solid fa-road-barrier wip-icon"
+                  tooltip="WIP"
+                />
+
+                <!--
+                <span class="custom-lb wip-badge">
+                  WIP
                 </span>
-              </div>
+                -->
+              </span>
             </li>
 
           {:else if
