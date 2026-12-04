@@ -13,3 +13,7 @@ body {
 
   @include style-scrollbar();
 }
+
+p, ul, ol {
+  letter-spacing: .05ch;
+}
