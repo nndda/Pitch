@@ -63,6 +63,8 @@
     & > button {
       justify-content: start;
       flex-grow: 1;
+      text-align: left;
+      white-space: wrap;
     }
 
     &:hover {
