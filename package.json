@@ -7,9 +7,8 @@
     "url": "https://nnda.dev"
   },
   "overrides": {
-    "immutable": "^5.1.9",
-    "picomatch": "^4.0.4",
-    "svgo": "^4.0.2"
+    "glob": "^15.0.0",
+    "minimatch": "^11.0.10"
   },
   "private": true,
   "scripts": {
@@ -50,7 +49,7 @@
     "@types/lodash": "^4.17.28",
     "@types/node": "^26.6.11",
     "autoprefixer": "^10.7.1",
-    "cssnano": "^9.8.0",
+    "cssnano": "^9.9.0",
     "cssnano-preset-advanced": "^10.0.0",
     "fast-glob": "^3.3.3",
     "postcss": "^8.5.34",
