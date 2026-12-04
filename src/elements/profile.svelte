@@ -3,7 +3,12 @@
   import { projectCount, projectArr } from "@db";
   import { goToPage, unselectSidebarPage } from "../states/page.svelte";
 
-  const projectNewPage = async () => (await import("../pages/projects/new.svelte")).default;
+  const
+    {
+      actionsOnly = false
+    } = $props()
+  ,  projectNewPage = async () => (await import("../pages/projects/new.svelte")).default
+  ;
 
 </script>
 
@@ -58,6 +63,7 @@
 
 </style>
 
+{#if !actionsOnly}
 <div class="profile-cont">
   <div class="avatar">
     <img id="pitch-avatar" src="./icon.svg" alt="">
@@ -70,6 +76,7 @@
     <small id="pitch-userurl">v3.0.0</small>
   </div>
 </div>
+{/if}
 
 <div class="project-cont">
   <div class="btn-group projects">
