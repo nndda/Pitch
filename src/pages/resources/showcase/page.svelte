@@ -372,18 +372,17 @@
         Page must use at least <strong>3 Pitch's components, tweaks, or decorations</strong>.
       </p>
 
-      <ul>
-        <li>
-          <p>
-            The CSS components may be modified to your taste.
-          </p>
-        </li>
-      </ul>
+      <p>
+        The CSS may be modified to your liking.
+      </p>
     </li>
 
     <li>
       <p>
         Page must not contain nor utilize AI-generated assets.
+      </p>
+      <p>
+        The <q>Content</q> field on your page must read <q>No generative AI was used.</q>
       </p>
     </li>
 
