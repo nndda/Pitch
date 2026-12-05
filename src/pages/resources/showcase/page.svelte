@@ -369,7 +369,7 @@
   <ul class="custom-ul">
     <li>
       <p>
-        Page must use at least <strong>3 Pitch's components, tweaks, or decorations</strong>.
+        Your project/profile/jam page must use <em>at least</em> <strong>3 Pitch's components, tweaks, or decorations</strong>.
       </p>
 
       <p>
@@ -379,16 +379,16 @@
 
     <li>
       <p>
-        Page must not contain nor utilize AI-generated assets.
+        Your page must not contain nor utilize AI-generated assets.
       </p>
       <p>
-        The <q>Content</q> field on your page must read <q>No generative AI was used.</q>
+        On the <q>More information</q> section of the page, the <q>Content</q> field must read <q>No generative AI was used.</q>
       </p>
     </li>
 
     <li>
       <p>
-        Page must follow <a href="https://itch.io/docs/creators/quality-guidelines" target="_blank" rel="nofollow noopener">itch.io Creator Guidelines.</a>
+        Your page must follow <a href="https://itch.io/docs/creators/quality-guidelines" target="_blank" rel="nofollow noopener">itch.io Creator Guidelines.</a>
       </p>
     </li>
   </ul>
