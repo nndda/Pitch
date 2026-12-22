@@ -24,10 +24,7 @@
   article > h1:first-child {
     opacity: 0;
     height: 0;
-    // color: color.mix($text-col, $background, 40%);
-    // font-weight: 200;
-    // font-size: 1.8em;
-    // margin-block: 1em;
+    pointer-events: none;
   }
 </style>
 
