@@ -12,11 +12,10 @@
   @use "sass:color";
 
   .banner-list {
-    position: sticky;
-    top: .5em;
-
     display: flex;
     flex-direction: column;
+
+    margin-top: .5em;
 
     gap: .65em;
     z-index: 999;
