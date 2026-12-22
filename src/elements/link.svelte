@@ -28,12 +28,12 @@
   referrerpolicy={isLocal ? null : "origin"}
   rel={isLocal ? null : "nofollow noopener"}
 >
-  {#if isLocal}
-    {#if i}
-      <i class="{i}"></i>
-    {/if}
-  {:else}
-    <i class="fa-solid fa-up-right-from-square"></i>
+  {#if isLocal && i}
+    <i class="{i}"></i>
   {/if}
   {@render children()}
+
+  {#if !isLocal}
+    <i class="fa-solid fa-up-right-from-square"></i>
+  {/if}
 </a>
