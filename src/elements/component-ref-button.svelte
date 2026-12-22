@@ -13,14 +13,9 @@
       asLink?: true,
     } = $props()
 
-  , uid = $props.id()
+    // svelte-ignore state_referenced_locally
+  , compData = compDataFlatLookup[comp]
   ;
-
-  function lookup() {
-    (
-      compDataFlatLookup[comp].li.querySelector(`label input[name="page-view"]`
-    ) as HTMLElement).click();
-  }
 </script>
 
 <style lang="scss">
@@ -29,13 +24,13 @@
 
   .group {
     display: inline-flex;
-    align-items: center;
     gap: .15em;
     padding-bottom: .5em;
-    margin-inline: .25em;;
+    margin-inline: .25em;
+    opacity: .9;
 
-    &:not(:hover) {
-      opacity: .9;
+    &:hover {
+      opacity: 1;
     }
 
     & .fa-regular, & .fa-solid {
@@ -51,38 +46,37 @@
 </style>
 
 <div class="group">
-  {#if withCheckbox}
-    {@const compData = compDataFlatLookup[comp]}
 
-    {#if compData}
-      <label
-        class="checkbox custom-tip"
-        for="comp-ref-{uid}"
-      >
-        <input
-          type="checkbox"
-          id="comp-ref-{uid}"
+  {#if withCheckbox && compData}
+    <label
+      class="checkbox custom-tip"
+    >
+      <input
+        type="checkbox"
 
-          onchange={async ev => {
-            await compData.api?.toggleInclude(ev.currentTarget.checked);
-          }}
+        onchange={async ev => {
+          await compData.api?.toggleInclude(ev.currentTarget.checked);
+        }}
 
-          checked={
-            $project?.components[compData.id.cat][compData.id.comp]
-          }
-        >
-        <i class="fa-regular fa-plus-square checked-not"></i>
-        <i class="fa-solid fa-square-check"></i>
-        <span class="custom-tip-content">
-          add component
-        </span>
-      </label>
-    {/if}
+        checked={
+          $project?.components[compData.id.cat][compData.id.comp]
+        }
+      />
+      <i class="fa-regular fa-plus-square checked-not"></i>
+      <i class="fa-solid fa-square-check"></i>
+      <span class="custom-tip-content">
+        add component
+      </span>
+    </label>
   {/if}
 
   <button
-    class:no-style={asLink}
-    onclick={lookup}
+    class={{ "no-style": asLink }}
+    onclick={() => {
+      (
+        compData.li.querySelector(`label input[name="page-view"]`) as HTMLElement
+      ).click();
+    }}
   >
     {comp}
   </button>
