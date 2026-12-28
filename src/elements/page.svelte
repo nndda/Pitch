@@ -83,7 +83,7 @@
         <button
           class="custom-tip"
           onclick={() => {
-            copyStr(data.css.raw);
+            copyStr(data.css.codes);
           }}
         >
           <i class="icon fa-solid fa-copy"></i>

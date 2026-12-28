@@ -65,7 +65,7 @@
     <PageExamples/>
   {:else if currentTab === "Source Code"}
     <CodeViewerCSS
-      css={data.css.raw}
+      css={data.css.codes}
       noDedent={true}
     />
   {/if}
