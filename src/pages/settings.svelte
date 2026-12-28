@@ -1,12 +1,6 @@
 <script lang="ts">
   import { Dexie } from "dexie";
-  import { getProject, projectUpdate } from "@db";
-
-  let settingsObj: Object = {};
-
-  getProject().then(proj => {
-    settingsObj = proj?.app.settings!;
-  });
+  import { project, projectUpdate } from "@db";
 
   // NOTE: still figuring out this for the below
   // type SettingsKey = keyof ProjectsDB["app"]["settings"]
@@ -160,6 +154,10 @@
   }
 </style>
 
+{const settingsObj = $derived($project?.app.settings)}
+
+{#if settingsObj}
+
 {#snippet Item(
   id: string,
   itemData: SettingsItem | {
@@ -201,6 +199,7 @@
     ev.preventDefault();
   }}
 >
+
   {#each Object.keys(settingsData) as cat}
     <fieldset class="group">
       <legend>
@@ -210,7 +209,7 @@
       </legend>
 
       {#each Object.keys(settingsData[cat]) as item}
-        {@const itemData = settingsData[cat][item]}
+        {const itemData = $derived(settingsData[cat][item])}
 
         {#if itemData.name}
           {@render Item(`${cat}.${item}`, itemData)}
@@ -231,3 +230,4 @@
     </fieldset>
   {/each}
 </form>
+{/if}
