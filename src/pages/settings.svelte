@@ -151,6 +151,16 @@
       margin-left: 2em;
       margin-bottom: 0;
     }
+
+    &.disabled {
+      & label, p {
+        opacity: .5;
+      }
+
+      & label {
+        cursor: not-allowed;
+      }
+    }
   }
 </style>
 
@@ -166,7 +176,29 @@
 )}
   <!-- TODO: the conditional would be kinda useless when other types gets added -->
   {#if itemData.type === "boolean" || !itemData.type}
-    <div class="input-group">
+    {const inputName = $derived(itemData.name)}
+    {const isDisabled = $derived(
+      // vile
+
+        inputName === "Auto-copy"
+      ? $project?.app.settings.css.minify
+
+      : inputName === "Minify output"
+      ? $project?.app.settings.app.autoCopy
+
+      : inputName === "Isolate comment section"
+      ? $project?.scope !== "project"
+
+      : false
+    )}
+
+
+    <div class={[
+      "input-group",
+      {
+        disabled: isDisabled,
+      },
+    ]}>
 
       <label class="checkbox" for={id}>
         <input
@@ -175,6 +207,8 @@
 
           checked={Dexie.getByKeyPath(settingsObj, id)}
 
+          disabled={isDisabled}
+
           onchange={async ev => {
             // @ts-ignore
             await projectUpdate({ ["app.settings." + id]: ev.currentTarget.checked });
@@ -182,7 +216,7 @@
         />
         <i class="fa-regular fa-circle checked-not"></i>
         <i class="fa-solid fa-circle-check checked"></i>
-        {@html itemData.name}
+        {@html inputName}
         <!-- <code><small>{id}</small></code> -->
       </label>
 
