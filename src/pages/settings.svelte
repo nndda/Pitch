@@ -33,9 +33,10 @@
           name: "Minify output",
           desc: "Minify the CSS output, reducing its size, at the cost of readability.",
         },
+
         isolateCommentSection: {
           name: "Isolate comment section",
-          desc: "Disallow comment section from using the CSS components.",
+          desc: "<b>Project pages only.</b> Disallow comment section from using the CSS components.",
         },
       },
 
