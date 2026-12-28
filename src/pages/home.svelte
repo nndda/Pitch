@@ -162,8 +162,12 @@
   <br>
 
   <div
-    class="home-cat-heading custom-tip"
-    class:disabled={!catalogueRendered}
+    class={[
+      "home-cat-heading custom-tip",
+      {
+        disabled: !catalogueRendered,
+      },
+    ]}
   >
     {#if !catalogueRendered}
       <div class="custom-tip-content" style="min-width: 65%;">
@@ -265,14 +269,16 @@
   </div>
 
   <div
-    class="cat-container"
-
-    class:cat-only-components={catalogueCategory === "Components"}
-    class:cat-only-decorations={catalogueCategory === "Decorations"}
-    class:cat-only-tweaks={catalogueCategory === "Tweaks"}
-
-    class:cat-no-hacky={catalogueNoHacky}
-    class:cat-no-experimental={catalogueNoExperimental}
+    class={[
+      "cat-container",
+      {
+        "cat-only-components": catalogueCategory === "Components",
+        "cat-only-decorations": catalogueCategory === "Decorations",
+        "cat-only-tweaks": catalogueCategory === "Tweaks",
+        "cat-no-hacky": catalogueNoHacky,
+        "cat-no-experimental": catalogueNoExperimental,
+      },
+    ]}
   >
 
     {#await Promise.all([

@@ -43,7 +43,7 @@
     target="_blank"
     rel="me nofollow noopener"
     href="https://{url}"
-    class:button={asButton}
+    class={{ button: asButton }}
   >
     {#if icon}
       <i class="{icon} icon"></i>

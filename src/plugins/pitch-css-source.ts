@@ -88,7 +88,11 @@ pageGlob.forEach(path => {
     join(dirname(path), "page.svelte"),
     `
       <script lang="ts">
-        export let data: ComponentData;
+        const {
+          data,
+        }: {
+          data: ComponentData
+        } = $props();
         import { ComponentPage } from "@elements";
 
         import Docs from "./page.docs.svelte";

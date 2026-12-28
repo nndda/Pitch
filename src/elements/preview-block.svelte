@@ -108,9 +108,14 @@
 </style>
 
 <div
-  class="comp-cont {classes || ""}"
-  class:is-hacky={compData.manifest.tags?.includes("hacky")}
-  class:is-experimental={compData.manifest.tags?.includes("experimental")}
+  class={[
+    "comp-cont",
+    classes,
+    {
+      "is-hacky": compData.manifest.tags?.includes("hacky"),
+      "is-experimental": compData.manifest.tags?.includes("experimental"),
+    },
+  ]}
 >
   <div class="ref-cont">
     <ComponentRef comp={compRef} withCheckbox={true} asLink={true}/>

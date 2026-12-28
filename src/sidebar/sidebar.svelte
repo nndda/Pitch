@@ -80,7 +80,7 @@
   page: PageData,
 )}
 
-  {@const {
+  {const {
     title,
     content,
 
@@ -88,17 +88,21 @@
     attr,
 
     subPages,
-  } = page}
+  } = $derived(page)}
 
-  {@const chkId = slug(`chk-${title}`)}
+  {const chkId = $derived(slug(`chk-${title}`))}
 
-  {@const onchange = content ? () => {
+  {const onchange = $derived(content ? () => {
     goToPage(page);
-  } : null}
+  } : null)}
 
   <li
-    class="comp-item page-item"
-    class:wip={!onchange}
+    class={[
+      "comp-item page-item",
+      {
+        wip: !onchange,
+      },
+    ]}
   >
     <i class={icon} data-page-icon={title}></i>
 
@@ -119,8 +123,12 @@
       <!-- TODO: there has to be a better way -->
       {#if title === "Support Me?"}
         <span
-          class="custom-plzzz"
-          class:hidden={!$project?.app.settings.app.sidebar.showPlzzz}
+          class={[
+            "custom-plzzz",
+            {
+              hidden: !$project?.app.settings.app.sidebar.showPlzzz,
+            },
+          ]}
         ></span>
       {/if}
     </label>
@@ -159,7 +167,7 @@
   id: string,
 )}
 
-  {@const catId = `cat-heading-${id}`}
+  {const catId = $derived(`cat-heading-${id}`)}
 
   <label class="checkbox caret-toggle custom-tip" for={catId}>
     <input
@@ -190,8 +198,12 @@
 })}
   {#if name}
     <h2
-      class="cat-heading"
-      class:on-hover={$project?.app.settings.app.sidebar.categoryActionOnHover}
+      class={[
+        "cat-heading",
+        {
+          "on-hover": $project?.app.settings.app.sidebar.categoryActionOnHover,
+        },
+      ]}
     >
       <span class="text">
         {name}
@@ -213,14 +225,15 @@
 <nav
   id="sidebar"
 
-  class:hide-wip-comps={!$project?.app.settings.app.sidebar.showWipComps}
-  class:hide-wip-pages={!$project?.app.settings.app.sidebar.showWipPages}
-  class:faved-badge-on-hover={!$project?.app.settings.app.sidebar.showFavedBadge}
-
-  class:show-scope-color={$project?.app.settings.app.sidebar.showScopeColor}
-  class:scope-project={$project?.scope === "project"}
-  class:scope-profile={$project?.scope === "profile"}
-  class:scope-jam={$project?.scope === "jam"}
+  class={{
+    "hide-wip-comps": !$project?.app.settings.app.sidebar.showWipComps,
+    "hide-wip-pages": !$project?.app.settings.app.sidebar.showWipPages,
+    "faved-badge-on-hover": !$project?.app.settings.app.sidebar.showFavedBadge,
+    "show-scope-color": $project?.app.settings.app.sidebar.showScopeColor,
+    "scope-project": $project?.scope === "project",
+    "scope-profile": $project?.scope === "profile",
+    "scope-jam": $project?.scope === "jam",
+  }}
 
   bind:this={navEl}
 >
@@ -313,15 +326,19 @@
 
     {#each Object.entries(runtimeData) as [ _, catData ]}
 
-      {@const catId = catData.name}
+      {const catId = $derived(catData.name)}
 
-      {@const catCompList = `comp-list-${catId}`}
-      {@const catCompInputName = `cat-inp-${catId}`}
+      {const catCompList = $derived(`comp-list-${catId}`)}
+      {const catCompInputName = $derived(`cat-inp-${catId}`)}
 
       <h2
-        class="cat-heading cat-comp"
-        class:has-count={$project?.app.settings.app.sidebar.showSelectedCount}
-        class:on-hover={$project?.app.settings.app.sidebar.categoryActionOnHover}
+        class={[
+          "cat-heading cat-comp",
+          {
+            "has-count": $project?.app.settings.app.sidebar.showSelectedCount,
+            "on-hover": $project?.app.settings.app.sidebar.categoryActionOnHover
+          },
+        ]}
       >
         <i class="icon {catMetadata[catData.name].icon}"></i>
 
@@ -330,7 +347,9 @@
         >
           {catData.name}
           <small
-            class:hidden={!$project?.app.settings.app.sidebar.showSelectedCount}
+            class={{
+              hidden: !$project?.app.settings.app.sidebar.showSelectedCount,
+            }}
           >
             <span bind:this={runtimeData[catId].selectedCountEl}>0</span> selected
           </small>
@@ -447,8 +466,12 @@
           {:else if compData.wip}
 
             <li
-              class="comp-item wip"
-              class:sub={compData.manifest.sub}
+              class={[
+                "comp-item wip",
+                {
+                  sub: compData.manifest.sub,
+                },
+              ]}
             >
               <i class="fa-solid fa-square-xmark"></i>
               <span
@@ -477,40 +500,49 @@
             compData.type === "item+group"
           }
 
-            {@const idIncl = `incl-${compId}`}
-            {@const idView = `view-${compId}`}
-            {@const idFave = `fave-${compId}`}
+            {const idIncl = $derived(`incl-${compId}`)}
+            {const idView = $derived(`view-${compId}`)}
+            {const idFave = $derived(`fave-${compId}`)}
 
-            {@const compHumanName = compData.manifest.nameDisplay ?? compData.manifest.name}
+            {const compHumanName = $derived(compData.manifest.nameDisplay ?? compData.manifest.name)}
 
-            {@const compScopeData = (scope: ScopeStatus): string | false => {
-              const
-                compScope = compData.manifest.scopes as Record<string, Scopes>
-              ;
+            {const [ dataScopePartial, dataScopeNone ] = $derived(
+              [ "partial", "none" ].map(
+                (scope): string | false => {
+                  const
+                    compScope = compData.manifest.scopes as Record<string, Scopes>
+                  ;
 
-              return compScope[scope] &&
-                (
-                  typeof compScope[scope] === "string"
-                    ? compScope[scope]
-                    : compScope[scope].join(" ")
-                )
-            }}
+                  return compScope[scope] &&
+                    (
+                      typeof compScope[scope] === "string"
+                        ? compScope[scope]
+                        : compScope[scope].join(" ")
+                    )
+                }
+              )
+            )}
 
             <li
-              class="comp-item"
-              class:sub={compData.manifest.sub}
-              class:sub-2={
-                compData.manifest.sub &&
-                // NOTE: questionable
-                "group" in (runtimeData[catId].components[slug(compData.group as string)])
-              }
-              class:is-faved={compData.isFaved}
-              class:is-hacky={compData.isHacky}
-              class:is-experimental={compData.isExperimental}
-              class:is-flavour={compData.manifest.flavour}
+              class={[
+                "comp-item",
+                {
+                  "sub": compData.manifest.sub,
+                  "sub-2": (
+                    compData.manifest.sub &&
+                    // NOTE: questionable
+                    "group" in (runtimeData[catId].components[slug(compData.group!)])
+                  ),
 
-              data-scope-partial={compScopeData("partial")}
-              data-scope-none={compScopeData("none")}
+                  "is-faved": compData.isFaved,
+                  "is-hacky": compData.isHacky,
+                  "is-experimental": compData.isExperimental,
+                  "is-flavour": compData.manifest.flavour,
+                },
+              ]}
+
+              data-scope-partial={dataScopePartial}
+              data-scope-none={dataScopeNone}
 
               data-comp-name={compHumanName}
 
@@ -619,8 +651,12 @@
     {/each}
 
     <h2
-      class="cat-heading cat-comp cat-spellbook"
-      class:on-hover={$project?.app.settings.app.sidebar.categoryActionOnHover}
+      class={[
+        "cat-heading cat-comp cat-spellbook",
+        {
+          "on-hover": $project?.app.settings.app.sidebar.categoryActionOnHover,
+        },
+      ]}
     >
       <span class=text>
         <i class="fa-solid fa-book-skull"></i>
@@ -659,9 +695,7 @@
 
       <button
         id="css-copy-button"
-        class:has-badge={
-          $project?.app.settings.app.autoCopy ? false : isCopyReady
-        }
+        class={{ "has-badge": $project?.app.settings.app.autoCopy ? false : isCopyReady }}
         disabled
         onclick={async () => {
           copyStr(

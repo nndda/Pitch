@@ -1,3 +1,4 @@
+
 @use "../styles/variables" as *;
 @use "sass:color";
 
@@ -111,12 +112,12 @@
 
   letter-spacing: .1ch;
 
-  & > .text, > .icon {
+  & > .text, & > .icon {
     color: $accent;
   }
 
   &.cat-spellbook {
-    & > .text, > .icon {
+    & > .text {
       color: $primary;
     }
   }

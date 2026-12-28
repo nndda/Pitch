@@ -28,7 +28,7 @@ import { LabelScopes } from "../";
 
 {#if componentData}
 
-  {@const compName = componentData.nameDisplay ?? componentData.name}
+  {const compName = $derived(componentData.nameDisplay ?? componentData.name)}
 
 <h2>
   <q class="scope-status">

@@ -184,15 +184,15 @@
 
     {#if "name" in input}
 
-      {@const isInputNotStored = !(input.var in inputs)}
+      {const isInputNotStored = $derived(!(input.var in inputs))}
 
-      {@const inputEv = (
+      {const inputEv = $derived((
           ev: Event & {
             currentTarget: EventTarget & HTMLInputElement
           }
         ) => {
           onVarInputChange(ev.currentTarget.value, input);
-        }
+        })
       }
 
       <li class="input-li">
@@ -247,9 +247,9 @@
 
           {:else if input.type === "size"}
 
-            {@const currentValue = isInputNotStored ? input.default! : inputs[input.var]}
+            {const currentValue = $derived(isInputNotStored ? input.default! : inputs[input.var])}
 
-            {@const selectedFormat = getFormat(currentValue) ?? input.defaultFormat}
+            {const selectedFormat = $derived(getFormat(currentValue) ?? input.defaultFormat)}
 
             <input
               id={input.var}

@@ -65,8 +65,12 @@
   {@const onItch = url.includes(".itch.io/")}
 
 	<li
-	  class="item"
-		class:on-itch={onItch}
+	  class={[
+			"item",
+			{
+			  "on-itch": onItch,
+			},
+		]}
 	>
 	  <a href="https://{url}" target="_blank" rel="nofollow noopener">
      	<span class="icon">

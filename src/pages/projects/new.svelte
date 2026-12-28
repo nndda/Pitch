@@ -167,8 +167,12 @@
     />
 
     <span
-      class="notice"
-      class:hidden={!noticeSameName}
+      class={[
+        "notice",
+        {
+          hidden: !noticeSameName,
+        },
+      ]}
     >
       <i class="fa-solid fa-circle-info"></i>
       Project <b><q class="proj-name-display"></q></b> already exists

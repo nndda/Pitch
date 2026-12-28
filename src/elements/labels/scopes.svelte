@@ -162,13 +162,17 @@
 {:else if !isCompaible}
 
  	<ul
-    class="labels-list scopes"
-    class:show-compatible-scope={!$project?.app.settings.app.componentPage.alwaysShowCompatibleScopeBadge}
+    class={[
+      "labels-list scopes",
+      {
+        "show-compatible-scope": !$project?.app.settings.app.componentPage.alwaysShowCompatibleScopeBadge,
+      },
+    ]}
   >
     {#each Object.entries(componentData.scopes) as [scopeType, scopes]}
 
-      {@const scopeStatus: ScopeStatus = scopeType as ScopeStatus}
-      {@const scopeInfoComp = previewOnly ? null : () => {
+      {const scopeStatus: ScopeStatus = $derived(scopeType as ScopeStatus)}
+      {const scopeInfoComp = $derived(previewOnly ? null : () => {
         showModal(
           InfoScopes as Component,
           // TODO: lack typing :/
@@ -178,7 +182,7 @@
             "componentData": componentData,
           },
         );
-      }}
+      })}
 
       {#if typeof scopes === "string"}
 

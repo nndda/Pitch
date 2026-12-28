@@ -18,12 +18,6 @@ const editorExts = [
 import DOMPurify from "dompurify";
 
 DOMPurify.setConfig({
-  USE_PROFILES: {
-    html: true,
-    svg: false,
-    mathMl: false,
-  },
-
   FORBID_TAGS: [
     "article",
     "section",
