@@ -31,7 +31,7 @@ export function runtimeDataInit() {
   for (const cat in compPagesEntry) {
 
     runtimeData[cat] = {
-      name: cat,
+      name: cat as ComponentCategory,
       components: {},
     };
 
