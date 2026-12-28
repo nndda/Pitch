@@ -25,15 +25,13 @@ declare global {
     subPages?: PageData[],
   }
 
+  interface CSSAtRulesParsed {
+    fontface: string[],
+    keyframes: string[],
+  }
 
-  interface CSSData {
-    raw: string,
-    compressed: string,
-
-    fontFaces: {
-      raw: string,
-      compressed: string,
-    },
+  interface CSSData extends CSSAtRulesParsed{
+    codes: string,
   }
 
   type ComponentCategory = typeof cat[number];
