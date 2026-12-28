@@ -102,6 +102,11 @@
     gap:2em;
   }
 
+  fieldset.group {
+    border-color: $border-col;
+    border-radius: 6px;
+  }
+
   .group {
     display: flex;
     flex-direction: column;
