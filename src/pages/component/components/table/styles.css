@@ -1,4 +1,4 @@
-#wrapper :not(.game_info_panel_widget) > table {
+.formatted_description table {
   width: 100%;
   border-color: var(--br);
 
