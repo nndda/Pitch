@@ -131,6 +131,10 @@ declare global {
     flavour?: true,
 
     supporterOnly?: true,
+
+    deprecated?: {
+      notes: string,
+    },
   }
 
   // Runtime data
