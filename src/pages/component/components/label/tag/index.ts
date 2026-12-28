@@ -1,7 +1,7 @@
-import css from "./styles?css-component";
+import css from "./styles.json";
 
 export default {
-  css: css,
+  css,
 
   name: "Tag",
   nameDisplay: "Label — Tag",
@@ -19,4 +19,4 @@ export default {
   sub: "Label",
   flavour: true,
 
-} as ComponentData;
+} satisfies ComponentData;

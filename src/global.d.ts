@@ -1,11 +1,6 @@
 import type { Component } from "svelte";
 
 namespace global {
-  declare module "*?css-component" {
-    const value: CSSData;
-    export default value;
-  }
-
   declare module "*.svelte?css-sample" {
     const value: Component;
     export default value;

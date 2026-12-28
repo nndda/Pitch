@@ -1,7 +1,7 @@
-import css from "./styles?css-component";
+import css from "./styles.json";
 
 export default {
-  css: css,
+  css,
 
   name: "On Click",
   nameDisplay: "Spoiler — On Click",
@@ -23,4 +23,4 @@ export default {
 
   sub: "Spoiler",
 
-} as ComponentData;
+} satisfies ComponentData;

@@ -1,7 +1,7 @@
-import css from "./styles?css-component";
+import css from "./styles.json";
 
 export default {
-  css: css,
+  css,
 
   name: "Label",
 
@@ -15,4 +15,4 @@ export default {
     partial: "profile",
   },
 
-} as ComponentData;
+} satisfies ComponentData;

@@ -1,7 +1,7 @@
-import css from "./styles?css-component";
+import css from "./styles.json";
 
 export default {
-  css: css,
+  css,
 
   name: "Tooltip",
 
@@ -16,4 +16,4 @@ export default {
   },
   scopeAMPincompatible: true,
 
-} as ComponentData;
+} satisfies ComponentData;

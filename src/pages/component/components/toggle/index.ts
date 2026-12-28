@@ -1,7 +1,7 @@
-import css from "./styles?css-component";
+import css from "./styles.json";
 
 export default {
-  css: css,
+  css,
 
   name: "Toggle",
 
@@ -21,4 +21,4 @@ export default {
     "singular",
   ],
 
-} as ComponentData;
+} satisfies ComponentData;

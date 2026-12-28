@@ -1,7 +1,7 @@
-import css from "./styles?css-component";
+import css from "./styles.json";
 
 export default {
-  css: css,
+  css,
 
   name: "Read More",
 
@@ -43,4 +43,4 @@ export default {
     "read-more-color",
   ],
 
-} as ComponentData;
+} satisfies ComponentData;

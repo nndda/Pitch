@@ -1,7 +1,7 @@
-import css from "./styles?css-component";
+import css from "./styles.json";
 
 export default {
-  css: css,
+  css,
 
   name: "Image Comparison",
 
@@ -19,4 +19,4 @@ export default {
     "hacky",
   ],
 
-} as ComponentData;
+} satisfies ComponentData;

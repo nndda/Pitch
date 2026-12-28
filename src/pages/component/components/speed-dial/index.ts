@@ -1,7 +1,7 @@
-import css from "./styles?css-component";
+import css from "./styles.json";
 
 export default {
-  css: css,
+  css,
 
   name: "Speed Dial",
 
@@ -54,4 +54,4 @@ export default {
     "speed-dial-col",
   ],
 
-} as ComponentData;
+} satisfies ComponentData;

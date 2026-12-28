@@ -1,7 +1,7 @@
-import css from "./styles?css-component";
+import css from "./styles.json";
 
 export default {
-  css: css,
+  css,
 
   name: "Raters-Only",
   nameDisplay: "Exclusives — Raters-Only",
@@ -19,4 +19,4 @@ export default {
 
   sub: "Exclusives",
 
-} as ComponentData;
+} satisfies ComponentData;

@@ -1,7 +1,7 @@
-import css from "./styles?css-component";
+import css from "./styles.json";
 
 export default {
-  css: css,
+  css,
 
   name: "On Hover",
   nameDisplay: "Spoiler — On Hover",
@@ -19,4 +19,4 @@ export default {
 
   sub: "Spoiler",
 
-} as ComponentData;
+} satisfies ComponentData;

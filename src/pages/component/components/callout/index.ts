@@ -1,7 +1,7 @@
-import css from "./styles?css-component";
+import css from "./styles.json";
 
 export default {
-  css: css,
+  css,
 
   name: "Callout",
 
@@ -45,4 +45,4 @@ export default {
     "callout-bg-col",
   ]
 
-} as ComponentData;
+} satisfies ComponentData;

@@ -1,7 +1,7 @@
-import css from "./styles?css-component";
+import css from "./styles.json";
 
 export default {
-  css: css,
+  css,
 
   name: "Accordion",
 
@@ -53,4 +53,4 @@ export default {
     "accordion-border-col",
   ],
 
-} as ComponentData;
+} satisfies ComponentData;

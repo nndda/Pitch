@@ -1,7 +1,7 @@
-import css from "./styles?css-component";
+import css from "./styles.json";
 
 export default {
-  css: css,
+  css,
 
   name: "Timeline List",
 
@@ -26,4 +26,4 @@ export default {
     }
   ],
 
-} as ComponentData;
+} satisfies ComponentData;

@@ -1,7 +1,7 @@
-import css from "./styles?css-component";
+import css from "./styles.json";
 
 export default {
-  css: css,
+  css,
 
   name: "Directory",
   nameDisplay: "Tree List — Directory",
@@ -31,4 +31,4 @@ export default {
     },
   ],
 
-} as ComponentData;
+} satisfies ComponentData;
