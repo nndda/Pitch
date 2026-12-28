@@ -1,15 +1,21 @@
 import type { Component } from "svelte";
 
-namespace global {
-  declare module "*.svelte?css-sample" {
+declare global {
+
+  module "*.svelte?css-sample" {
     const value: Component;
     export default value;
   }
 
-  declare module "not-a-toast";
+  module "not-a-toast";
 
-  declare type RecordString = Record<string, string>;
-  declare type RecordBoolean = Record<string, boolean>;
-  declare type RecordUserInput = Record<string, ComponentUserInputValue>;
-  declare type RecordUserPreviewCodes = Record<string, { html: string, css: string, }>;
+  type RecordString = Record<string, string>;
+  type RecordBoolean = Record<string, boolean>;
+  type RecordNumber = Record<string, number>;
+  type RecordUserInput = Record<string, ComponentUserInputValue>;
+
+  type RecordUserPreviewCodes = Record<string, { html: string, css: string, }>;
+
 }
+
+export {};

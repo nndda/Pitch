@@ -1,5 +1,3 @@
-export {};
-
 import type { Component } from "svelte";
 import { cat, scopes, scopeStatus, tags } from "@pitch/meta";
 
