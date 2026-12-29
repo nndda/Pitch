@@ -110,15 +110,20 @@ export async function compile(): Promise<string> {
     }
   }
 
+  if (atrules.keyframes.length === 1) {
+    atrules.keyframes.length = 0;
+  }
+
+  if (atrules.fontface.length === 1) {
+    atrules.fontface.length = 0;
+  }
+
   const output = [
 
     `/*! Pitch-v${VERSION} @${COMMIT_HASH} */`,
     itchVars,
 
-    "\n/* Aggregated font-faces */",
     ... atrules.fontface,
-
-    "\n/* Aggregated keyframes */",
     ... atrules.keyframes,
 
     ... (
