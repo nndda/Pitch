@@ -38,8 +38,8 @@ export async function compile(): Promise<string> {
     // NOTE: font-faces & keyframes iter
     // Since these needs to be at top-level
   , atrules: CSSAtRulesParsed = {
-      fontface: [],
-      keyframes: [],
+      fontface: ["\n/* Aggregated font-faces */"],
+      keyframes: ["\n/* Aggregated keyframes */"],
     }
   ;
 
