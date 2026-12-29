@@ -138,7 +138,7 @@ export async function compile(): Promise<string> {
           `.column.left_col > .formatted_description {`,
             cssComponentsNC
               .map(n => {
-                n
+                return n
                   .split("\n")
                   .map(m => "  " + m)
                   .join("\n")
