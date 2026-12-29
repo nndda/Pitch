@@ -75,6 +75,10 @@ DOMPurify.setConfig({
     "width",
     "height",
     "alt",
+    "href",
+    "src",
+    "target",
+    "title",
   ],
 
   ALLOW_ARIA_ATTR: false,
